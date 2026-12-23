@@ -105,6 +105,7 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const abrir = v => { top.classList.toggle('aberto', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Fechar' : 'Menu'; };
   menu.addEventListener('click', () => abrir(!top.classList.contains('aberto')));
   document.querySelectorAll('.top nav a').forEach(a => a.addEventListener('click', () => abrir(false)));
+  matchMedia('(min-width:1024px)').addEventListener('change', e => { if (e.matches) abrir(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('aberto')) { abrir(false); menu.focus(); } });
 })();
 
@@ -135,15 +136,16 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   let p, alvo, rodando = false, modo = 'lente';
   const raio = () => (innerWidth < 768 ? 96 : 150);
   const por = () => { for (const k in p) el.style.setProperty('--' + k, p[k] + 'px'); };
-  const inicio = () => { p = { x: el.clientWidth * .64, y: el.clientHeight * .54, r: raio() }; alvo = { ...p }; por(); };
+  const tamanho = () => ({ sistema: Math.hypot(el.clientWidth, el.clientHeight), planilha: 0, lente: raio() }[modo]);
+  const inicio = () => { p = { x: el.clientWidth * .64, y: el.clientHeight * .54, r: tamanho() }; alvo = { ...p }; por(); };
   const passo = () => {
     let resto = 0;
     for (const k in p) { const d = alvo[k] - p[k]; p[k] += calmo.matches ? d : d * .16; resto += Math.abs(alvo[k] - p[k]); }
     por();
-    if (resto > .5) requestAnimationFrame(passo); else rodando = false;
+    if (resto > .5) requestAnimationFrame(passo); else { p = { ...alvo }; por(); rodando = false; }
   };
   const ir = n => { Object.assign(alvo, n); if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
-  const marcar = v => { modo = v; el.classList.toggle('movel', v === 'lente'); bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === v)); };
+  const marcar = v => { modo = v; el.classList.toggle('movel', v === 'lente'); el.classList.toggle('so-planilha', v === 'planilha'); bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === v)); };
   const seguir = e => {
     if (modo !== 'lente') return;
     const r = el.getBoundingClientRect();
@@ -153,10 +155,11 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   el.addEventListener('pointerdown', seguir);
   bts.forEach(b => b.addEventListener('click', () => {
     marcar(b.dataset.ver);
-    ir({ r: { sistema: Math.hypot(el.clientWidth, el.clientHeight), planilha: -30, lente: raio() }[modo] });
+    ir({ r: tamanho() });
   }));
-  let larg = 0;
-  new ResizeObserver(() => { if (el.clientWidth !== larg) { larg = el.clientWidth; marcar('lente'); inicio(); } }).observe(el);
+  let larg = el.clientWidth;
+  marcar('lente'); inicio();
+  new ResizeObserver(() => { if (el.clientWidth !== larg) { larg = el.clientWidth; inicio(); } }).observe(el);
 })();
 
 // Exemplo: toca uma vez ao entrar na tela; o visitante pode ir a qualquer passo.
@@ -178,6 +181,7 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
     });
   };
   const ir = n => {
+    cena.parentElement.querySelectorAll('.voando').forEach(v => v.remove());
     if (n === 2 && cena.dataset.passo === '1' && !calmo.matches) voar();
     cena.dataset.passo = n;
     bts.forEach((b, i) => {

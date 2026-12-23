@@ -150,14 +150,15 @@ main>section>.wrap{width:100%}
 .c-ci span{background:#c4ecf2}
 .folha--baguncada .ln:nth-child(4) span:nth-child(4){font-weight:700;color:#b3140a}
 .folha--baguncada .ln:nth-child(8) span:first-child{font-size:1.3rem;font-weight:700}
-.folha--sistema{background:var(--verde);color:var(--papel);clip-path:circle(var(--r) at var(--x) var(--y))}
+.folha--sistema{background:var(--verde);color:var(--papel);clip-path:circle(max(0px,var(--r)) at var(--x) var(--y))}
 .folha--sistema .folha__topo b{font:600 1.5rem var(--titulo)}
 .folha--sistema .ln{border-top:1px solid #efe6d233}
 .folha--sistema .ln--cab{color:var(--areia)}
 .folha--sistema .ln:not(.ln--cab) span:first-child{font-weight:600}
 .pg::before{content:"";width:10px;height:10px;border-radius:50%;margin-right:10px;border:2px solid var(--ouro)}
 .pg--ok::before{background:var(--ouro)}
-.anel{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2 + 44px);height:calc(var(--r)*2 + 44px);transform:translate(-50%,-50%);border:24px solid var(--preto);border-radius:50%;pointer-events:none}
+.anel{position:absolute;left:var(--x);top:var(--y);width:calc(var(--r)*2 + 44px);height:calc(var(--r)*2 + 44px);transform:translate(-50%,-50%);border:24px solid var(--preto);border-radius:50%;pointer-events:none;transition:opacity .25s}
+.so-planilha .anel{opacity:0}
 
 /* O pedido */
 .exemplo{background:var(--verde);color:var(--creme)}
