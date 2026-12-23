@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clínica Aurora | Demonstração da Kora</title>
+<meta name="description" content="Demonstração de landing page para clínica odontológica.">
+<meta name="theme-color" content="#dcefe7">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Hanken+Grotesk:wght@400..700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#dcefe7;color:#12403a;font-family:"Hanken Grotesk",sans-serif}
+h1,h2,h3{font-family:"Young Serif",serif;font-weight:400;letter-spacing:-.015em}
+.b{display:grid;place-items:center;min-height:60px;padding:0 30px;border:0;border-radius:14px;background:#ff7a59;color:#2b0d04;font-weight:700;font-size:1.125rem;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.b:active{transform:scale(.98)}
+.topo .w{display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,6vw,96px);min-height:calc(100svh - 56px);align-items:center;padding-block:40px}
+.marca{font:400 1.5rem "Young Serif",serif;margin-bottom:clamp(24px,7vh,80px)}
+h1{font-size:clamp(2.7rem,5.2vw,4.8rem)}
+.sub{font-size:1.3rem;margin-top:24px;max-width:24em}
+.agenda{background:#fff;border-radius:28px;padding:clamp(22px,3vw,38px);scroll-margin:80px}
+.agenda h2{font-size:1.8rem}
+fieldset{border:0;padding:0}
+legend{padding:0;margin:0 0 10px;font-weight:600}
+.mot{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+label{position:relative;display:block}
+label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+label span{display:grid;place-items:center;min-height:48px;padding:0 16px;border-radius:12px;background:#edf6f2;font-weight:600;transition:background .2s,color .2s}
+label:hover span{background:#d3e9e0}
+label :checked+span{background:#12403a;color:#fff}
+label :focus-visible+span{outline:3px solid #12403a;outline-offset:3px}
+.dias{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.dias div{display:grid;gap:8px}
+.dias b{text-align:center}
+.agenda .b{width:100%}
+.visita{background:#fff;padding-block:96px}
+.visita .w{display:grid;grid-template-columns:4fr 8fr;gap:clamp(32px,6vw,96px)}
+.visita h2,.medo h2{font-size:clamp(2.1rem,3.8vw,3.4rem)}
+.visita li{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-block:28px;border-top:1px solid #12403a40}
+.visita li:first-child{border:0;padding-top:8px}
+.visita h3{font-size:1.6rem}
+.medo{background:#12403a;color:#dcefe7;text-align:center;overflow:hidden}
+.medo .w{display:grid;justify-items:center;padding-top:110px}
+.medo h2{max-width:15em;order:1}.medo p{order:2;margin:20px 0 30px;font-size:1.25rem}.medo .b{order:3}
+.medo svg{order:4;color:#ff7a59;width:min(560px,90%);height:auto;aspect-ratio:2/1;margin-top:64px;display:block}
+@media (max-width:900px){
+  .topo .w{grid-template-columns:1fr;align-content:start;padding-block:28px 48px}
+  .marca{margin-bottom:28px}
+  .visita{padding-block:64px}.visita .w{grid-template-columns:1fr}.visita li{grid-template-columns:1fr;gap:8px}
+  .medo .w{padding-top:72px}
+}
+</style>
+</head>
+<body class="aurora">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 634.5 235">
+    <g fill="currentColor">
+      <path d="M0 0h23.5v140L87 88h37L54.5 144.5 133 235h-31L36.5 159.5l-13 10.5v65H0z"/>
+      <path d="M355.5 88h23v24c18-16 42-24 70.5-24v24c-46.5 0-70.5 24-70.5 63v60h-23z"/>
+      <path d="M610.5 88h24v147h-24z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="23.5">
+      <circle cx="240.5" cy="161.5" r="61.75"/>
+      <circle cx="561" cy="161.5" r="61.75"/>
+    </g>
+    <circle class="core" cx="240.5" cy="161.5" r="19"/>
+  </symbol>
+  <symbol id="sol" viewBox="0 0 200 100"><path d="M20 100a80 80 0 0 1 160 0z" fill="currentColor"/></symbol>
+</svg>
+<aside class="kora" aria-label="Sobre esta demonstração">
+  <a href="../index.html#landing-pages" aria-label="Voltar para o site da Kora"><svg><use href="#logo"/></svg></a>
+  <p>Página de demonstração. A empresa é fictícia.</p>
+  <a class="kora__v" href="../index.html#landing-pages">Voltar ao site</a>
+</aside>
+<main>
+  <header class="topo"><div class="w">
+    <div>
+      <p class="marca">Clínica Aurora</p>
+      <h1>Marque sua consulta sem precisar ligar.</h1>
+      <p class="sub">Escolha o dia e a hora. A confirmação chega no seu celular.</p>
+    </div>
+    <div class="agenda" id="agenda">
+      <h2>Horários desta semana</h2>
+      <fieldset class="mot"><legend>O que você precisa?</legend><label><input type="radio" name="motivo" value="uma avaliação" checked><span>Avaliação</span></label><label><input type="radio" name="motivo" value="uma limpeza"><span>Limpeza</span></label><label><input type="radio" name="motivo" value="uma consulta por dor de dente"><span>Estou com dor</span></label></fieldset>
+      <div class="dias"><div role="group" aria-label="Terça"><b>Terça</b><label><input type="radio" name="hora" value="terça, 9h"><span>9h</span></label><label><input type="radio" name="hora" value="terça, 11h"><span>11h</span></label><label><input type="radio" name="hora" value="terça, 16h"><span>16h</span></label></div><div role="group" aria-label="Quarta"><b>Quarta</b><label><input type="radio" name="hora" value="quarta, 8h30"><span>8h30</span></label><label><input type="radio" name="hora" value="quarta, 14h" checked><span>14h</span></label><label><input type="radio" name="hora" value="quarta, 17h"><span>17h</span></label></div><div role="group" aria-label="Quinta"><b>Quinta</b><label><input type="radio" name="hora" value="quinta, 10h"><span>10h</span></label><label><input type="radio" name="hora" value="quinta, 13h30"><span>13h30</span></label><label><input type="radio" name="hora" value="quinta, 15h"><span>15h</span></label></div></div>
+      <button class="b" id="marcar" type="button">Marcar quarta, 14h</button>
+    </div>
+  </div></header>
+
+  <section class="visita"><div class="w">
+    <h2>Como é a primeira visita</h2>
+    <ol>
+      <li><h3>Você conta o que sente</h3><p>A conversa vem antes da cadeira. Diga se tem medo, dor ou pressa.</p></li>
+      <li><h3>A dentista examina e mostra</h3><p>Você vê na tela o que ela vê, com a explicação ao lado.</p></li>
+      <li><h3>O plano sai por escrito</h3><p>Cada tratamento com o seu valor. Você decide em casa, com calma.</p></li>
+    </ol>
+  </div></section>
+
+  <section class="medo"><div class="w">
+    <svg aria-hidden="true"><use href="#sol"/></svg>
+    <h2>Faz tempo que você não vem ao dentista? Pode vir assim mesmo.</h2>
+    <p>Ninguém aqui vai dar bronca. Começamos pelo que incomoda mais.</p>
+    <a class="b" href="#agenda">Ver os horários</a>
+  </div></section>
+</main>
+<dialog aria-labelledby="fim-t">
+  <h2 id="fim-t">Aqui terminaria a sua página.</h2>
+  <p>Na versão real, este botão abriria o WhatsApp da empresa com esta mensagem:</p>
+  <blockquote></blockquote>
+  <a class="kora__btn" href="../index.html#escolha">Quero uma página assim</a>
+  <form method="dialog"><button>Continuar vendo</button></form>
+</dialog>
+<script src="demo.js"></script>
+</body>
+</html>

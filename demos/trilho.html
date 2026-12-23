@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Oficina Trilho | Demonstração da Kora</title>
+<meta name="description" content="Demonstração de landing page para oficina mecânica.">
+<meta name="theme-color" content="#d7261e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Hanken+Grotesk:wght@400..700&family=Big+Shoulders+Display:wght@800&display=swap">
+<link rel="stylesheet" href="demo.css">
+<style>
+body{background:#d7261e;color:#fff;font-family:"Hanken Grotesk",sans-serif;font-weight:500}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;text-transform:uppercase;line-height:.9}
+.b{display:inline-grid;place-items:center;min-height:62px;padding:0 32px;border:0;border-radius:0;background:#120404;color:#fff;font-weight:700;font-size:1.125rem;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.b:active{transform:scale(.98)}
+.topo{overflow:hidden}
+.topo .w{position:relative;min-height:calc(100svh - 56px);display:flex;flex-direction:column;padding-block:32px 0}
+.marca{font-weight:700;font-size:1.5rem;margin-bottom:clamp(20px,5vh,56px)}
+h1{font-size:clamp(3.6rem,10vw,9.4rem);max-width:9.5em;letter-spacing:-.01em}
+.linha{display:grid;gap:26px;justify-items:start;margin-top:32px;max-width:26em}
+.sub{font-size:1.3rem}
+.carro{position:absolute;right:clamp(20px,5vw,64px);bottom:0;width:min(600px,48vw);height:auto;aspect-ratio:402/132;color:#120404}
+.sintoma{background:#120404;padding-block:96px}
+.sintoma .w{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,96px);align-items:end}
+h2{font-size:clamp(2.8rem,5.6vw,5rem)}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:30px}
+label{position:relative;display:block;border-top:2px solid #ffffff38}
+label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+label span{display:flex;align-items:center;min-height:68px;font-size:1.35rem;font-weight:600;transition:padding .35s cubic-bezier(.2,.8,.2,1),background .2s}
+label:hover span{background:#ffffff14}
+label :checked+span{background:#d7261e;padding-left:22px}
+label :focus-visible+span{outline:3px solid #fff;outline-offset:-3px}
+.olha{background:#fff;color:#120404;padding:34px}
+.olha h3{font-size:2.2rem}
+.olha ul{margin:18px 0 26px;min-height:9.6em}
+.olha li{padding-block:12px;border-top:2px solid #12040426;font-weight:600}
+.olha .b{width:100%;background:#d7261e}
+.foto{background:#f3efec;color:#120404;padding-block:96px}
+.foto .w{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:center}
+.foto h2+p{font-size:1.3rem;margin:24px 0 16px;max-width:28em}
+.msg{background:#120404;padding:26px;display:grid;gap:12px}
+.msg p{background:#fff;padding:14px 18px;max-width:20em}
+.msg .sim{background:#d7261e;color:#fff;justify-self:end}
+.peca{height:170px;background:#8a817c;display:flex;align-items:center;justify-content:center;gap:10px}
+.peca i{display:block;height:110px;background:#3a3431;width:26px}
+.peca i:first-child{width:9px;background:#d7261e}
+@media (max-width:900px){
+  .topo .w{padding-bottom:140px}
+  .carro{width:min(360px,86vw);right:-24px}
+  .sintoma,.foto{padding-block:64px}
+  .sintoma .w,.foto .w{grid-template-columns:minmax(0,1fr)}
+  .linha .b{width:100%}
+}
+</style>
+</head>
+<body class="trilho">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 634.5 235">
+    <g fill="currentColor">
+      <path d="M0 0h23.5v140L87 88h37L54.5 144.5 133 235h-31L36.5 159.5l-13 10.5v65H0z"/>
+      <path d="M355.5 88h23v24c18-16 42-24 70.5-24v24c-46.5 0-70.5 24-70.5 63v60h-23z"/>
+      <path d="M610.5 88h24v147h-24z"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="23.5">
+      <circle cx="240.5" cy="161.5" r="61.75"/>
+      <circle cx="561" cy="161.5" r="61.75"/>
+    </g>
+    <circle class="core" cx="240.5" cy="161.5" r="19"/>
+  </symbol>
+  <symbol id="carro" viewBox="0 0 402 132"><path fill="currentColor" d="M10 95q0-28 30-32l60-8q40-42 80-45h70q35 2 70 45l50 10q22 6 22 30v10h-42a32 32 0 0 0-64 0H154a32 32 0 0 0-64 0H14z"/><path fill="#D7261E" d="M124 54q30-29 60-31h16v31zM212 23h36q24 2 46 31h-82z"/><circle cx="122" cy="105" r="24" fill="currentColor"/><circle cx="318" cy="105" r="24" fill="currentColor"/><circle cx="122" cy="105" r="9" fill="#fff"/><circle cx="318" cy="105" r="9" fill="#fff"/></symbol>
+</svg>
+<aside class="kora" aria-label="Sobre esta demonstração">
+  <a href="../index.html#landing-pages" aria-label="Voltar para o site da Kora"><svg><use href="#logo"/></svg></a>
+  <p>Página de demonstração. A empresa é fictícia.</p>
+  <a class="kora__v" href="../index.html#landing-pages">Voltar ao site</a>
+</aside>
+<main>
+  <header class="topo"><div class="w">
+    <p class="marca">Oficina Trilho</p>
+    <h1>Você vê o defeito antes de aprovar o conserto.</h1>
+    <div class="linha">
+      <p class="sub">Mandamos foto da peça e o orçamento. Só mexemos no carro com o seu sim.</p>
+      <a class="b" href="#sintoma">Dizer o que o carro tem</a>
+    </div>
+    <svg class="carro" aria-hidden="true"><use href="#carro"/></svg>
+  </div></header>
+
+  <section class="sintoma" id="sintoma"><div class="w">
+    <fieldset><legend><h2>O que o carro está fazendo?</h2></legend><label><input type="radio" name="sintoma" value="barulho ao frear" data-olha="Pastilhas e discos|Fluido de freio|Folga nas rodas" checked><span>Barulho ao frear</span></label><label><input type="radio" name="sintoma" value="luz acesa no painel" data-olha="Leitura do computador do carro|Sensores ligados ao aviso|Bateria e alternador"><span>Luz acesa no painel</span></label><label><input type="radio" name="sintoma" value="direção puxando para o lado" data-olha="Calibragem e desgaste dos pneus|Alinhamento|Peças da suspensão"><span>Carro puxando para o lado</span></label><label><input type="radio" name="sintoma" value="motor falhando" data-olha="Velas e bobinas|Filtros de ar e de combustível|Bicos injetores"><span>Motor falhando</span></label></fieldset>
+    <div class="olha" aria-live="polite">
+      <h3>O que vamos olhar</h3>
+      <ul id="olhamos"></ul>
+      <button class="b" id="agendar" type="button">Agendar diagnóstico</button>
+    </div>
+  </div></section>
+
+  <section class="foto"><div class="w">
+    <div class="msg" aria-hidden="true">
+      <p>Oi! Esta é a pastilha do seu carro. Restam 2 mm, e o mínimo é 3 mm.</p>
+      <div class="peca"><i></i><i></i></div>
+      <p>Trocar as quatro leva uma hora. Posso fazer?</p>
+      <p class="sim">Pode fazer.</p>
+    </div>
+    <div>
+      <h2>A foto chega no seu WhatsApp</h2>
+      <p>Você recebe a imagem da peça gasta, o valor da troca e o que acontece se deixar para depois. Se disser não, o carro volta como veio.</p>
+      <p>A peça antiga fica guardada para você ver na retirada.</p>
+    </div>
+  </div></section>
+</main>
+<dialog aria-labelledby="fim-t">
+  <h2 id="fim-t">Aqui terminaria a sua página.</h2>
+  <p>Na versão real, este botão abriria o WhatsApp da empresa com esta mensagem:</p>
+  <blockquote></blockquote>
+  <a class="kora__btn" href="../index.html#escolha">Quero uma página assim</a>
+  <form method="dialog"><button>Continuar vendo</button></form>
+</dialog>
+<script src="demo.js"></script>
+</body>
+</html>

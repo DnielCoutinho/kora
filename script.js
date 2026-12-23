@@ -4,15 +4,19 @@
 const WHATSAPP = '';
 const MENSAGENS = {
   '': 'Olá, vim pelo site da Kora. Quero conversar sobre: ',
-  landing: 'Olá, vim pelo site da Kora e quero uma landing page. O que eu vendo é: ',
-  sistema: 'Olá, vim pelo site da Kora e quero um sistema. O que mais trava a minha operação hoje é: ',
+  landing: 'Olá, vim pelo site da Kora. Pouca gente chama e quero uma landing page. O que eu vendo é: ',
+  gestao: 'Olá, vim pelo site da Kora. Os pedidos se perdem e quero um sistema. Hoje eu controlo tudo em: ',
+  auto: 'Olá, vim pelo site da Kora. Cobro e aviso tudo à mão e quero automatizar. O que mais toma tempo é: ',
+  portal: 'Olá, vim pelo site da Kora. Os clientes ligam para saber do pedido e quero um portal. Hoje eu atendo por: ',
+  inicio: 'Olá, vim pelo site da Kora. Não sei por onde começar. Minha empresa faz: ',
 };
 // ---------------------------------------------------------------
-document.querySelectorAll('[data-whats]').forEach(a => {
+const ligarWhats = a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAGENS[a.dataset.whats])}`;
   a.target = '_blank';
   a.rel = 'noopener';
-});
+};
+document.querySelectorAll('[data-whats]').forEach(ligarWhats);
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -113,10 +117,24 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 (() => {
   const abas = [...document.querySelectorAll('[data-lp]')], cel = document.querySelector('.celular');
   document.querySelectorAll('.navegador .lp').forEach(lp => cel.append(lp.cloneNode(true)));
+  const molduras = [document.querySelector('.navegador'), cel], abrir = document.getElementById('abrir-lp');
+  const nomes = { mare: 'da distribuidora', aurora: 'da clínica', trilho: 'da oficina' };
+  // A página nova abre em círculo por cima da anterior, como o anel do logo.
+  const trocar = (moldura, nome) => {
+    const todas = [...moldura.querySelectorAll('.lp')], nova = todas.find(l => l.classList.contains('lp--' + nome));
+    const antes = todas.find(l => l.dataset.atual) || todas.find(l => !l.hidden);
+    todas.forEach(l => { l.getAnimations().forEach(a => a.cancel()); l.hidden = l !== nova && l !== antes; l.style.zIndex = l === nova ? 1 : 0; delete l.dataset.atual; });
+    nova.dataset.atual = '1';
+    if (nova === antes || calmo.matches) { todas.forEach(l => { l.hidden = l !== nova; }); return; }
+    nova.animate([{ clipPath: 'circle(0% at 12% 62%)' }, { clipPath: 'circle(125% at 12% 62%)' }], { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)' })
+      .finished.then(() => { antes.hidden = true; }, () => {});
+  };
   const ver = aba => {
     abas.forEach(b => { b.setAttribute('aria-selected', b === aba); b.tabIndex = b === aba ? 0 : -1; });
-    document.querySelectorAll('.lp').forEach(l => { l.hidden = !l.classList.contains('lp--' + aba.dataset.lp); });
+    molduras.forEach(m => trocar(m, aba.dataset.lp));
     document.querySelectorAll('[data-motivo]').forEach(p => { p.hidden = p.dataset.motivo !== aba.dataset.lp; });
+    abrir.href = `demos/${aba.dataset.lp}.html`;
+    abrir.textContent = `Abrir a página ${nomes[aba.dataset.lp]}`;
     document.getElementById('painel').setAttribute('aria-labelledby', aba.id);
   };
   abas.forEach((b, i) => {
@@ -132,20 +150,45 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Lente: o anel do logo mostra o sistema por baixo da planilha.
 (() => {
-  const el = document.querySelector('.lente'), bts = [...document.querySelectorAll('[data-ver]')];
-  let p, alvo, rodando = false, modo = 'lente';
+  const el = document.querySelector('.lente'), mesa = document.querySelector('.mesa'), conversa = document.querySelector('.conversa'), legenda = document.querySelector('.legenda');
+  const LEGENDAS = {
+    planilha: 'Alguém copia à mão. Se essa pessoa falta, o pedido para.',
+    lente: 'Os mesmos sete pedidos, nos dois lugares.',
+    sistema: 'Anotado uma vez. O estoque baixa e a cobrança sai.',
+  };
+  const bts = [...document.querySelectorAll('[data-ver]')];
+  let p, alvo, rodando = false, antes = 0, modo = 'lente';
   const raio = () => (innerWidth < 768 ? 96 : 150);
   const por = () => { for (const k in p) el.style.setProperty('--' + k, p[k] + 'px'); };
   const tamanho = () => ({ sistema: Math.hypot(el.clientWidth, el.clientHeight), planilha: 0, lente: raio() }[modo]);
   const inicio = () => { p = { x: el.clientWidth * .64, y: el.clientHeight * .54, r: tamanho() }; alvo = { ...p }; por(); };
-  const passo = () => {
+  // Mede o tempo real entre quadros: a lente leva o mesmo tempo em qualquer máquina.
+  const passo = t => {
     let resto = 0;
-    for (const k in p) { const d = alvo[k] - p[k]; p[k] += calmo.matches ? d : d * .16; resto += Math.abs(alvo[k] - p[k]); }
+    const parte = 1 - Math.pow(.84, Math.max(1, t - antes) / 16.7);
+    antes = t;
+    for (const k in p) { const d = alvo[k] - p[k]; p[k] += calmo.matches ? d : d * parte; resto += Math.abs(alvo[k] - p[k]); }
     por();
     if (resto > .5) requestAnimationFrame(passo); else { p = { ...alvo }; por(); rodando = false; }
   };
-  const ir = n => { Object.assign(alvo, n); if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
-  const marcar = v => { modo = v; el.classList.toggle('movel', v === 'lente'); el.classList.toggle('so-planilha', v === 'planilha'); bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === v)); };
+  const ir = n => { Object.assign(alvo, n); if (!rodando) { rodando = true; requestAnimationFrame(t => { antes = t - 16.7; passo(t); }); } };
+  const marcar = v => { modo = v; el.classList.toggle('movel', v === 'lente'); el.classList.toggle('so-planilha', v === 'planilha'); conversa.dataset.modo = v; if (legenda.textContent !== LEGENDAS[v]) legenda.textContent = LEGENDAS[v]; bts.forEach(b => b.setAttribute('aria-pressed', b.dataset.ver === v)); };
+  // Os trechos da mensagem saem do balão e pousam nas colunas do sistema.
+  const voar = () => {
+    const b = mesa.getBoundingClientRect();
+    mesa.querySelectorAll('[data-voa]').forEach((m, i) => {
+      const pouso = document.createRange();
+      pouso.selectNodeContents(mesa.querySelector(`[data-pousa="${m.dataset.voa}"]`));
+      const de = m.getBoundingClientRect(), fim = pouso.getBoundingClientRect();
+      if (!fim.width) return; // coluna escondida no celular
+      const v = document.createElement('span');
+      v.className = 'voando'; v.textContent = m.textContent; v.setAttribute('aria-hidden', 'true');
+      mesa.append(v);
+      const xy = r => `translate(${Math.max(0, Math.min(r.left - b.left - 12, b.width - v.offsetWidth))}px,${r.top - b.top - 6}px)`;
+      v.animate([{ transform: xy(de), opacity: 1 }, { transform: xy(fim), opacity: 1, offset: .82 }, { transform: xy(fim), opacity: 0 }],
+        { duration: 950, delay: i * 90, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }).finished.finally(() => v.remove());
+    });
+  };
   const seguir = e => {
     if (modo !== 'lente') return;
     const r = el.getBoundingClientRect();
@@ -154,7 +197,10 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   el.addEventListener('pointermove', seguir);
   el.addEventListener('pointerdown', seguir);
   bts.forEach(b => b.addEventListener('click', () => {
+    const mudou = modo !== b.dataset.ver;
     marcar(b.dataset.ver);
+    mesa.querySelectorAll('.voando').forEach(v => v.remove());
+    if (mudou && modo === 'sistema' && !calmo.matches) voar();
     ir({ r: tamanho() });
   }));
   let larg = el.clientWidth;
@@ -162,42 +208,59 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   new ResizeObserver(() => { if (el.clientWidth !== larg) { larg = el.clientWidth; inicio(); } }).observe(el);
 })();
 
-// Exemplo: toca uma vez ao entrar na tela; o visitante pode ir a qualquer passo.
+// Serviços: um painel aberto por vez no computador; no celular ficam todos abertos.
 (() => {
-  const cena = document.querySelector('.cena');
-  const bts = [...document.querySelectorAll('[data-ir]')];
-  let timer;
-  // Os trechos da mensagem saem do balão e pousam nos campos do pedido.
-  const voar = () => {
-    const base = cena.parentElement, b = base.getBoundingClientRect();
-    cena.querySelectorAll('[data-voa]').forEach((m, i) => {
-      const de = m.getBoundingClientRect(), fim = cena.querySelector(`[data-pousa="${m.dataset.voa}"]`).getBoundingClientRect();
-      const v = document.createElement('span');
-      v.className = 'voando'; v.textContent = m.textContent; v.setAttribute('aria-hidden', 'true');
-      base.append(v);
-      const xy = r => `translate(${Math.min(r.left - b.left, b.width - v.offsetWidth)}px,${r.top - b.top}px)`;
-      v.animate([{ transform: xy(de), opacity: 1 }, { transform: xy(fim), opacity: 1, offset: .85 }, { transform: xy(fim), opacity: 0 }],
-        { duration: 900, delay: i * 110, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' }).finished.finally(() => v.remove());
-    });
+  const telas = document.querySelector('.telas'), bts = [...telas.querySelectorAll('h3 button')];
+  const largo = matchMedia('(min-width:1024px)');
+  const pintar = () => bts.forEach((b, i) => {
+    b.setAttribute('aria-expanded', !largo.matches || telas.dataset.aberta === String(i + 1));
+    b.tabIndex = largo.matches ? 0 : -1;
+  });
+  bts.forEach((b, i) => b.addEventListener('click', () => { telas.dataset.aberta = i + 1; pintar(); }));
+  largo.addEventListener('change', pintar);
+  pintar();
+})();
+
+// Escolha: cada dor indica um começo e escreve a primeira mensagem.
+(() => {
+  const TEXTOS = {
+    landing: ['Comece por uma landing page', 'Uma página para uma oferta só, com um botão que abre a conversa com você.'],
+    gestao: ['Comece por um sistema de gestão', 'O pedido entra uma vez e a equipe inteira vê onde ele está.'],
+    auto: ['Comece por uma automação', 'Escolhemos uma tarefa que se repete e o sistema passa a fazer sozinho.'],
+    portal: ['Comece por um portal do cliente', 'O cliente abre no celular e vê se o pedido foi separado, saiu ou chegou.'],
+    inicio: ['Comece por uma conversa', 'Você conta como a empresa funciona e nós dizemos o que resolver primeiro.'],
   };
-  const ir = n => {
-    cena.parentElement.querySelectorAll('.voando').forEach(v => v.remove());
-    if (n === 2 && cena.dataset.passo === '1' && !calmo.matches) voar();
-    cena.dataset.passo = n;
-    bts.forEach((b, i) => {
-      b.classList.toggle('feito', i < n);
-      i === n - 1 ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
-    });
+  const caixa = document.querySelector('.indica__troca'), btn = document.querySelector('.indica .btn');
+  const ver = v => {
+    caixa.querySelector('h3').textContent = TEXTOS[v][0];
+    caixa.querySelector('.indica__p').textContent = TEXTOS[v][1];
+    caixa.querySelector('.balao').textContent = MENSAGENS[v].trim();
+    document.querySelectorAll('.op').forEach(o => o.classList.toggle('marcada', o.querySelector('input').value === v));
+    btn.dataset.whats = v; ligarWhats(btn);
   };
-  bts.forEach((b, i) => b.addEventListener('click', () => { clearInterval(timer); obs?.disconnect(); ir(i + 1); }));
-  let obs;
-  if (calmo.matches) return ir(4);
-  ir(1);
-  obs = new IntersectionObserver(([e]) => {
+  document.querySelectorAll('[name=precisa]').forEach(r => {
+    r.addEventListener('change', () => {
+      ver(r.value);
+      caixa.getAnimations({ subtree: true }).forEach(a => a.cancel());
+      if (calmo.matches) return;
+      caixa.querySelector('.balao').animate([{ transform: 'translateY(18px) scale(.97)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+      caixa.querySelector('h3').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+    });
+    if (r.checked) ver(r.value); // o navegador pode lembrar a escolha ao voltar
+  });
+})();
+
+// Entradas: poucas, uma vez só. Nada fica escondido se o script falhar.
+(() => {
+  if (calmo.matches) return;
+  const sobe = [{ transform: 'translateY(36px)', opacity: 0 }, { transform: 'none', opacity: 1 }];
+  const curva = 'cubic-bezier(.16,1,.3,1)';
+  const obs = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
-    obs.disconnect();
-    let n = 1;
-    timer = setInterval(() => { ir(++n); if (n === 4) clearInterval(timer); }, 1900);
-  }, { threshold: .6 });
-  obs.observe(cena);
+    obs.unobserve(e.target);
+    if (e.target.matches('.etapas>li')) e.target.querySelectorAll('[data-surge]').forEach((x, i) =>
+      x.animate(sobe, { duration: 600, delay: 150 + i * 160, easing: curva, fill: 'backwards' }));
+    else e.target.animate(sobe, { duration: 700, easing: curva });
+  }));
+  document.querySelectorAll('.palco,.mesa,.etapas>li').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) obs.observe(x); });
 })();
